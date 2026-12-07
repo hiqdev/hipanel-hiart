@@ -80,10 +80,6 @@ class QueryBuilder extends \hiqdev\hiart\rest\QueryBuilder
     public function prepare(Query $query)
     {
         $parts = [];
-        /**
-         * yii\db\Query::prepare() documents a yii\db\QueryBuilder argument, but only returns $this.
-         * @psalm-suppress InvalidArgument
-         */
         $query->prepare($this);
 
         $this->buildSelect($query->select, $parts);
